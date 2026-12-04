@@ -1,0 +1,6 @@
+FORGEJO_URL=https://git.domainanda.com
+FORGEJO_TOKEN=insert_forgejo token
+ORG_NAME=nama-organisasi
+TG_BOT_TOKEN=insert_token_bot_telegram
+TG_CHAT_ID=insert_telegram_chat_id
+TIMEZONE=Asia/Jakarta

@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Deadlock for %i every weekday at 08:30
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

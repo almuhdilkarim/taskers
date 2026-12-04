@@ -1,0 +1,8 @@
+[Unit]
+Description=Deadlock - Forgejo Overdue Issue Monitor for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/deadlock /etc/deadlock/orgs/%i.conf

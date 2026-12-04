@@ -1,0 +1,7 @@
+[Unit]
+Description=Forgejo Overdue Issue Monitor to Telegram
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/deadlock /etc/deadlock/config.conf

@@ -1,0 +1,6 @@
+FORGEJO_URL=https://gitbox.tor
+FORGEJO_TOKEN=masukkan_token_forgejo_anda
+ORG_NAME=org-alpha
+TG_BOT_TOKEN=1234567890:AAHexampleTokenStringForTelegramBot123
+TG_CHAT_ID=-1001111111111
+TIMEZONE=Asia/Jakarta

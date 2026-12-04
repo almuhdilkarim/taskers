@@ -1,0 +1,52 @@
+# Maintainer: Al Muhdil Karim <email@example.com>
+pkgname=deadlock
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Per-user Forgejo overdue issue monitor with per-organization config and Telegram dispatch"
+arch=('x86_64' 'aarch64')
+url="https://codeberg.org/gravito/deadlock"
+license=('MIT')
+makedepends=('go')
+backup=('etc/deadlock/config.conf')
+source=("${pkgname}::file://${PWD}")
+sha256sums=('SKIP')
+
+export CGO_ENABLED=0
+export GOPATH="${srcdir}/gopath"
+export GOMODCACHE="${GOPATH}/pkg/mod"
+export GOFLAGS="-buildvcs=false"
+
+build() {
+    cd "${srcdir}/${pkgname}/builder/source"
+    go build -trimpath -ldflags="-s -w -X main.defaultConfigPath=/etc/deadlock/config.conf" -o "${srcdir}/${pkgname}-bin" .
+}
+
+package() {
+    cd "${srcdir}/${pkgname}"
+
+    # Binary utama ke /usr/bin/deadlock
+    install -Dm755 "${srcdir}/${pkgname}-bin" "${pkgdir}/usr/bin/${pkgname}"
+
+    # Direktori konfigurasi & contoh config
+    install -dm750 "${pkgdir}/etc/${pkgname}"
+    install -dm750 "${pkgdir}/etc/${pkgname}/orgs"
+    install -Dm640 "packer/config.conf.example" "${pkgdir}/etc/${pkgname}/config.conf.example"
+    install -Dm640 "packer/config.conf.example" "${pkgdir}/etc/${pkgname}/config.conf"
+
+    # Unit systemd template per organisasi
+    install -Dm644 "packer/${pkgname}@.service" "${pkgdir}/usr/lib/systemd/system/${pkgname}@.service"
+    install -Dm644 "packer/${pkgname}@.timer" "${pkgdir}/usr/lib/systemd/system/${pkgname}@.timer"
+
+    # Unit systemd default (opsional)
+    if [[ -f "packer/${pkgname}.service" ]]; then
+        install -Dm644 "packer/${pkgname}.service" "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
+    fi
+    if [[ -f "packer/${pkgname}.timer" ]]; then
+        install -Dm644 "packer/${pkgname}.timer" "${pkgdir}/usr/lib/systemd/system/${pkgname}.timer"
+    fi
+
+    # Dokumentasi (jika ada)
+    if [[ -f "README.md" ]]; then
+        install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    fi
+}
